@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Link Maker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <section class="controls">
+        <h1>QR Link Maker</h1>
+        <p class="subtitle">Cole um link, ajuste e baixe seu QR Code.</p>
+
+        <label for="linkInput">Link</label>
+        <input
+          id="linkInput"
+          type="url"
+          placeholder="https://seusite.com"
+          autocomplete="off"
+        />
+
+        <label for="sizeInput">Tamanho: <span id="sizeLabel">320px</span></label>
+        <input id="sizeInput" type="range" min="160" max="700" step="20" value="320" />
+
+        <label for="logoInput">Logo no meio (opcional)</label>
+        <input id="logoInput" type="file" accept="image/*" />
+
+        <div class="buttons">
+          <button id="generateBtn" type="button">Gerar QR</button>
+          <button id="downloadBtn" type="button" disabled>Baixar PNG</button>
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="preview-wrap">
+        <div class="preview">
+          <canvas id="qrCanvas" width="320" height="320" aria-label="Prévia do QR Code"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

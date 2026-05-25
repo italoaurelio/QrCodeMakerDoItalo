@@ -1,0 +1,214 @@
+:root {
+  --bg-1: #0b1020;
+  --bg-2: #1a0f2e;
+  --bg-3: #102a3e;
+  --text: #eff6ff;
+  --muted: #c7d2fe;
+  --card: rgba(8, 15, 35, 0.66);
+  --line: rgba(148, 163, 184, 0.25);
+  --accent: #38bdf8;
+  --accent-dark: #0ea5e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.25), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(251, 113, 133, 0.24), transparent 42%),
+    linear-gradient(130deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.card {
+  width: min(100%, 980px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(2, 8, 23, 0.08);
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(14px);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  width: 52vmax;
+  height: 52vmax;
+  border-radius: 44% 56% 67% 33% / 44% 36% 64% 56%;
+  filter: blur(42px);
+  opacity: 0.52;
+  z-index: 0;
+  animation: blobDrift 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+body::before {
+  left: -12vmax;
+  top: -16vmax;
+  background: radial-gradient(circle at 32% 30%, rgba(56, 189, 248, 0.9), rgba(14, 116, 144, 0.16) 70%);
+}
+
+body::after {
+  right: -16vmax;
+  bottom: -18vmax;
+  background: radial-gradient(circle at 35% 35%, rgba(244, 114, 182, 0.85), rgba(190, 24, 93, 0.1) 72%);
+  animation-delay: -7s;
+}
+
+.controls {
+  flex: 1.1;
+  min-width: 0;
+}
+
+.preview-wrap {
+  flex: 0.9;
+  min-width: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.subtitle {
+  margin: 6px 0 18px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+label {
+  display: block;
+  margin: 12px 0 8px;
+  font-weight: 600;
+}
+
+input[type="url"],
+input[type="file"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  background: rgba(15, 23, 42, 0.6);
+  color: var(--text);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+input::placeholder {
+  color: rgba(226, 232, 240, 0.7);
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+#generateBtn {
+  background: var(--accent);
+  color: #fff;
+}
+
+#generateBtn:hover {
+  background: var(--accent-dark);
+}
+
+#downloadBtn {
+  background: rgba(148, 163, 184, 0.26);
+  color: var(--text);
+}
+
+#downloadBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.status {
+  min-height: 1.25rem;
+  margin: 10px 0 0;
+  color: #fecaca;
+  font-size: 0.92rem;
+}
+
+.preview {
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.4);
+  padding: 16px;
+}
+
+canvas {
+  width: min(100%, 420px);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 860px) {
+  .card {
+    width: min(100%, 540px);
+    flex-direction: column;
+  }
+
+  .preview-wrap {
+    width: 100%;
+  }
+}
+
+@keyframes blobDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    border-radius: 44% 56% 67% 33% / 44% 36% 64% 56%;
+  }
+  33% {
+    transform: translate3d(5vmax, 3vmax, 0) scale(1.08) rotate(32deg);
+    border-radius: 58% 42% 45% 55% / 39% 54% 46% 61%;
+  }
+  66% {
+    transform: translate3d(-4vmax, 5vmax, 0) scale(0.94) rotate(84deg);
+    border-radius: 32% 68% 57% 43% / 52% 33% 67% 48%;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(120deg);
+    border-radius: 44% 56% 67% 33% / 44% 36% 64% 56%;
+  }
+}
